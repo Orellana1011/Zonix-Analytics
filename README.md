@@ -10,7 +10,7 @@
 
 ZONIX es un prototipo web para registrar y visualizar flujo de visitas y tiempo de permanencia por pasillo en una tienda. El panel clasifica las zonas como calientes, templadas o frías, muestra recomendaciones comerciales básicas y conserva un historial de registros en una base de datos SQLite.
 
-El proyecto incluye una función experimental que compara imágenes consecutivas para detectar movimiento en cuatro cuadrantes. No identifica personas ni cuenta visitantes de forma fiable. Si no hay una cámara disponible, la aplicación utiliza un simulador; las imágenes capturadas no se guardan.
+El proyecto incluye una función experimental que compara imágenes consecutivas para detectar movimiento en cuatro cuadrantes. No identifica personas ni cuenta visitantes: cada zona con movimiento se registra como un evento de demostración, no como una persona confirmada. Si no hay una cámara disponible, la aplicación utiliza un simulador y lo identifica como tal en el historial; las imágenes capturadas no se guardan.
 
 ## Integrantes del equipo
 
@@ -77,7 +77,7 @@ Abre <http://127.0.0.1:8000> en el navegador e inicia sesión. Mantén abierta l
 - Filtros para consultar zonas calientes, templadas y frías.
 - Registro manual de visitas y permanencia, con validación.
 - Historial de registros y recomendaciones comerciales básicas.
-- Análisis experimental de movimiento con cámara o simulador.
+- Análisis experimental de movimiento con cámara o simulador, con el origen indicado en el historial.
 - Administración de pasillos y registros mediante Django Admin en <http://127.0.0.1:8000/admin/>.
 
 ## Qué mostrar en una demostración
@@ -85,7 +85,7 @@ Abre <http://127.0.0.1:8000> en el navegador e inicia sesión. Mantén abierta l
 1. Inicia sesión y presenta el panel principal.
 2. Usa los filtros para consultar las zonas.
 3. Registra visitas y permanencia en un pasillo y muestra el total y el historial actualizado.
-4. Si tu usuario tiene permisos, ejecuta el análisis experimental de visión y explica si se utilizó cámara o simulador.
+4. Si tu usuario tiene permisos, ejecuta el análisis experimental de visión y verifica en el historial si se utilizó cámara o simulador. La detección representa movimiento por zona, no un conteo fiable de personas.
 
 Los datos iniciales son de demostración y no representan mediciones de una tienda real. Los registros se guardan en `db.sqlite3` en la carpeta del proyecto.
 

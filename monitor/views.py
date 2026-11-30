@@ -5,7 +5,7 @@ from django.shortcuts import redirect, render
 
 from .forms import RegistroFlujoForm
 from .models import Pasillo, RegistroFlujo
-from .vision_engine import detectar_flujo_anonimo_cuadrantes
+from .vision_engine import MODO_CAMARA, MODO_SIMULADOR, detectar_flujo_anonimo_cuadrantes
 
 
 PASILLOS_BASE = [
@@ -123,20 +123,29 @@ def capturar_vision_view(request):
         return redirect("dashboard")
 
     conteo, modo = detectar_flujo_anonimo_cuadrantes()
+    if modo == MODO_CAMARA:
+        origen = "VISION_ANONIMA"
+        modo_descripcion = "Cámara (OpenCV; movimiento procesado en memoria)"
+    elif modo == MODO_SIMULADOR:
+        origen = "VISION_SIMULADA"
+        modo_descripcion = "Simulador (sin cámara; datos de demostración)"
+    else:
+        raise ValueError(f"Modo de visión no reconocido: {modo}")
+
     detectados = 0
     for codigo, incremento in conteo.items():
         if incremento > 0:
             pasillo = Pasillo.objects.filter(codigo=codigo).first()
             if pasillo:
-                _aplicar_flujo_a_pasillo(pasillo, incremento, 28.0, "VISION_ANONIMA")
+                _aplicar_flujo_a_pasillo(pasillo, incremento, 28.0, origen)
                 detectados += incremento
 
     request.session["visitas_sesion_demo"] = request.session.get("visitas_sesion_demo", 0) + detectados
-    request.session["ultimo_modo_vision"] = modo
+    request.session["ultimo_modo_vision"] = modo_descripcion
 
     if detectados > 0:
-        messages.success(request, f"{modo}: +{detectados} flujo(s) anónimo(s) registrado(s).")
+        messages.success(request, f"{modo_descripcion}: +{detectados} zona(s) con movimiento registradas; no equivale a personas contadas.")
     else:
-        messages.info(request, f"{modo}: ciclo analizado sin nuevos flujos en este instante.")
+        messages.info(request, f"{modo_descripcion}: ciclo analizado sin movimiento detectado.")
 
     return redirect("dashboard")

@@ -88,6 +88,16 @@
       color: #d9f99d;
       font-size: 14px;
     }
+    .demo-notice {
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      border-radius: 10px;
+      background: rgba(0, 184, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1.5;
+    }
     .kpis {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -234,9 +244,14 @@
       {% endfor %}
     {% endif %}
 
+    <div class="demo-notice" role="note">
+      Datos iniciales de demostración. La visión detecta cambios de movimiento por zona;
+      no identifica ni cuenta personas y no guarda imágenes. El modo simulador no utiliza cámara.
+    </div>
+
     <div class="kpis">
       <div class="kpi">
-        <div class="kpi-label">Visitas Totales Acumuladas</div>
+        <div class="kpi-label">Registros de flujo acumulados</div>
         <div class="kpi-val neon">{{ total_visitas }}</div>
       </div>
       <div class="kpi">
@@ -263,7 +278,7 @@
           {% for p in pasillos %}
             <div class="zona-card zona-{{ p.zona_termica }}">
               <div class="zona-titulo">{{ p.codigo }} · {{ p.nombre }}</div>
-              <div class="zona-meta">Visitas: <strong>{{ p.visitas }}</strong> | Permanencia: <strong>{{ p.tiempo_promedio_seg }}s</strong></div>
+              <div class="zona-meta">Flujo registrado: <strong>{{ p.visitas }}</strong> | Permanencia: <strong>{{ p.tiempo_promedio_seg }}s</strong></div>
               <div class="zona-tag">{{ p.etiqueta_zona }}</div>
             </div>
           {% empty %}
