@@ -40,7 +40,8 @@ class Pasillo(models.Model):
 class RegistroFlujo(models.Model):
     ORIGEN_CHOICES = [
         ("MANUAL", "Registro Manual"),
-        ("VISION_ANONIMA", "Visión Anónima (Memoria Volátil)"),
+        ("VISION_ANONIMA", "Visión por movimiento (cámara; sin imágenes guardadas)"),
+        ("VISION_SIMULADA", "Visión simulada (sin cámara)"),
     ]
 
     pasillo = models.ForeignKey(
